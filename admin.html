@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Admin — Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 🧍‍♂️ Admin Header with Logout and Change Password -->
+  <header class="topbar">
+    <h1>Admin Dashboard</h1>
+    <div class="admin-info">
+      <h2>Welcome, <span id="adminName">Admin</span></h2>
+      <button class="btn small" onclick="toggleChangePassword()">Change Password</button>
+      <button class="btn small alt" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Analytics Dashboard -->
+    <section class="admin-section">
+      <h2>📊 Dashboard Analytics</h2>
+      <div id="adminAnalytics"></div>
+    </section>
+
+    <!-- 🔒 Change Password (hidden by default) -->
+    <section id="changePasswordSection" class="admin-section" style="display:none;">
+      <h3>Change Password</h3>
+      <input type="password" id="oldPassword" placeholder="Old Password">
+      <input type="password" id="newPassword" placeholder="New Password">
+      <button onclick="changeAdminPassword()">Save Password</button>
+    </section>
+
+    <!-- 🧑‍🏫 Add Faculty -->
+    <section class="admin-section">
+      <h2>Add Faculty</h2>
+      <input type="text" id="facultyName" placeholder="Faculty Name">
+      <input type="email" id="facultyEmail" placeholder="Faculty Email">
+      <input type="password" id="facultyPassword" placeholder="Password">
+      <input type="text" id="facultyBranch" placeholder="Branch (e.g. CSE)">
+      <button onclick="addFaculty()">Add Faculty</button>
+    </section>
+
+    <!-- 🎓 Add Student -->
+    <!-- 🎓 Add Student -->
+<section class="admin-section">
+  <h2>Add Student</h2>
+  <input type="text" id="studentName" placeholder="Student Name" required>
+  <input type="email" id="studentEmail" placeholder="Student Email" required>
+  <input type="tel" id="studentPhone" placeholder="Phone Number (e.g. +91-9876543210)" required>
+  <input type="password" id="studentPassword" placeholder="Password" required>
+  <input type="text" id="studentRollNo" placeholder="Roll Number (e.g. CS101)" required>
+  <input type="number" id="studentYear" placeholder="Year (e.g. 2)" min="1" max="4" required>
+  <input type="number" id="studentSem" placeholder="Semester (e.g. 4)" min="1" max="8" required>
+  <input type="text" id="studentBranch" placeholder="Branch (e.g. CSE)" required>
+  <label>Class Section:</label>
+  <select id="studentSection">
+    <option value="A">Section A</option>
+    <option value="B">Section B</option>
+    <option value="C">Section C</option>
+    <option value="D">Section D</option>
+    <option value="E">Section E</option>
+    <option value="F">Section F</option>
+    <option value="G">Section G</option>
+    <option value="H">Section H</option>
+    <option value="">No Section</option>
+  </select>
+  <button onclick="addStudent()">Add Student</button>
+</section>
+
+
+    <!-- 🔍 Search Student -->
+    <section class="admin-section">
+      <h2>Search Student to Edit</h2>
+      <input type="text" id="searchStudent" placeholder="Enter student name or email">
+      <button onclick="searchStudent()">Search</button>
+      <button class="btn small" onclick="showAllStudents()">Show All Students</button>
+      <div id="searchResult" style="margin-top:10px;"></div>
+    </section>
+
+    <!-- 🧑‍🏫 Manage Faculty -->
+    <section id="manageFaculty" class="admin-section">
+      <h2>Search Faculty to Edit</h2>
+      <input type="text" id="searchFaculty" placeholder="Enter faculty name or email">
+      <button onclick="searchFaculty()">Search</button>
+      <button class="btn small" onclick="showAllFaculty()">Show All Faculty</button>
+      <div id="facultyList" style="margin-top:10px;"></div>
+      <div id="facultyEditor" style="margin-top:15px;"></div>
+    </section>
+
+    <!-- 📚 Assign Subject to Faculty -->
+    <section class="admin-section">
+      <h2>📚 Assign Subject to Faculty</h2>
+      <label>Select Faculty:</label>
+      <select id="adminFacultySelect"></select>
+      
+      <label>Branch:</label>
+      <input type="text" id="adminTeachBranch" placeholder="CSE / ECE / MECH" required>
+      
+      <label>Semester:</label>
+      <select id="adminTeachSemester" required>
+        <option value="">Select Semester</option>
+        <option value="1">Sem 1</option>
+        <option value="2">Sem 2</option>
+        <option value="3">Sem 3</option>
+        <option value="4">Sem 4</option>
+        <option value="5">Sem 5</option>
+        <option value="6">Sem 6</option>
+        <option value="7">Sem 7</option>
+        <option value="8">Sem 8</option>
+      </select>
+      
+      <label>Subject:</label>
+      <input type="text" id="adminTeachSubject" placeholder="e.g. Database Systems" required>
+      
+      <label>Class Section:</label>
+      <select id="adminTeachClassSection">
+        <option value="">All Sections</option>
+        <option value="A">Section A</option>
+        <option value="B">Section B</option>
+        <option value="C">Section C</option>
+        <option value="D">Section D</option>
+        <option value="E">Section E</option>
+        <option value="F">Section F</option>
+        <option value="G">Section G</option>
+        <option value="H">Section H</option>
+      </select>
+      
+      <button onclick="adminAssignSubjectToFaculty()">Assign Subject</button>
+      <div id="adminAssignmentResult" style="margin-top:10px;"></div>
+    </section>
+
+    <!-- 🔔 Notification Management -->
+    <section class="admin-section">
+      <h2>🔔 Notification Management</h2>
+      
+      <!-- Send Custom Notification -->
+      <div class="card">
+        <h3>Send Custom Notification</h3>
+        <label>Target Audience</label>
+        <select id="notificationTarget">
+          <option value="all">All Students</option>
+          <option value="faculty">All Faculty</option>
+          <option value="parents">All Parents</option>
+          <option value="branch:CSE">CSE Students</option>
+          <option value="branch:ECE">ECE Students</option>
+          <option value="branch:MECH">MECH Students</option>
+        </select>
+        
+        <label>Notification Title</label>
+        <input type="text" id="notificationTitle" placeholder="Enter notification title" required>
+        
+        <label>Message</label>
+        <textarea id="notificationMessage" placeholder="Enter notification message" rows="3" required></textarea>
+        
+        <button onclick="sendCustomNotification()">Send Notification</button>
+      </div>
+      
+      <!-- Notification Statistics -->
+      <div class="card">
+        <h3>Notification Statistics</h3>
+        <div id="notificationStats"></div>
+      </div>
+      
+      <!-- Recent Notifications -->
+      <div class="card">
+        <h3>Recent Notifications</h3>
+        <div id="recentNotifications"></div>
+      </div>
+    </section>
+
+    <!-- 🎉 Manage Events -->
+    <section class="admin-section" id="eventsSection">
+      <h2>Manage Events</h2>
+
+      <!-- Create New Event -->
+      <div id="createEventSection" class="card">
+        <h3>Create New Event</h3>
+        <input type="text" id="eventTitle" placeholder="Event Title" required>
+        <input type="text" id="eventDesc" placeholder="Description">
+        <input type="date" id="eventDate">
+        <select id="eventTarget">
+          <option value="all">All Students</option>
+          <option value="branch:CSE">Branch: CSE</option>
+          <option value="branch:ECE">Branch: ECE</option>
+          <option value="branch:MECH">Branch: MECH</option>
+        </select>
+        <button id="createEventBtn">Create Event</button>
+      </div>
+
+      <hr>
+
+      <!-- Search & Manage Events -->
+      <div id="searchEventSection" class="card">
+        <h3>Search / Manage Existing Events</h3>
+        <input type="text" id="searchEvent" placeholder="Enter event title or keyword">
+        <button onclick="searchEvent()">Search</button>
+
+        <!-- Results -->
+        <div id="eventResults" style="margin-top:15px;"></div>
+        <div id="eventEditor" style="margin-top:15px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage.js"></script>
+  
+  <script src="firebase-config.js"></script>
+  <script src="script.js"></script>
+  <script>
+    initApp();
+    ensureRoleRedirect('admin');
+    renderAdminDashboard();
+  </script>
+</body>
+</html>

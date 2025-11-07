@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Student — Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="student-page">
+  <header class="topbar">
+    <h1>Student Dashboard</h1>
+    <div class="student-info">
+      <span id="studentName"></span>
+      <button class="btn small alt" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Profile -->
+    <section class="card">
+      <h2>Welcome, <span id="studentWelcomeName"></span></h2>
+      <div id="studentProfileDetails" class="small-muted"></div>
+    </section>
+
+    <!-- Analytics Dashboard -->
+    <section class="card">
+      <h2>📊 Dashboard Overview</h2>
+      <div id="studentAnalytics"></div>
+    </section>
+
+    <!-- Attendance Chart -->
+    <section class="card">
+      <h2>Attendance Analysis</h2>
+      <div id="studentAttendanceChart"></div>
+      <div id="studentAttendance"></div>
+    </section>
+
+    <!-- Detailed Attendance Table -->
+    <section class="card">
+      <h2>Attendance Records</h2>
+      <div id="studentAttendanceTable"></div>
+    </section>
+
+    <!-- Assigned faculty & subjects -->
+    <section class="card">
+      <h2>Your Faculty & Subjects (this semester)</h2>
+      <div id="assignedFacultyList" class="small-muted">Loading...</div>
+    </section>
+
+    <!-- Marks -->
+    <section class="card">
+      <h2>Your Marks</h2>
+      <div id="studentMarks"></div>
+    </section>
+
+    <!-- Assignments -->
+    <section class="card">
+      <h2>Assignments</h2>
+      <div id="studentAssignments"></div>
+
+      <h3>Submit Assignment</h3>
+      <label>Select assignment</label>
+      <select id="submitAssignSelect"></select>
+      <label>File name (simulated)</label>
+      <input type="text" id="submitFilename" placeholder="e.g., sol1.pdf">
+      <button onclick="submitAssignmentFile()">Submit</button>
+    </section>
+
+
+    <!-- Notifications -->
+    <section class="card">
+      <h2>🔔 Notifications</h2>
+      <div id="studentNotifications"></div>
+      <button onclick="markAllNotificationsAsRead()" class="btn small">Mark All as Read</button>
+    </section>
+
+    <!-- Change password -->
+    <section class="card">
+      <h2>Change Password</h2>
+      <input type="password" id="oldPass" placeholder="Old Password">
+      <input type="password" id="newPass" placeholder="New Password">
+      <button onclick="changeStudentPassword()">Change Password</button>
+    </section>
+  </main>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage.js"></script>
+  
+  <script src="firebase-config.js"></script>
+  <script src="script.js"></script>
+  <script>
+    initApp();
+    ensureRoleRedirect('student');
+    renderStudentDashboard();
+  </script>
+</body>
+</html>

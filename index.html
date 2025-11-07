@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Centralized Student Management — Login</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Centralized Student Management</h1>
+    <div class="card">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <label>Email
+          <input type="email" id="email" required placeholder="you@example.com" />
+        </label>
+        <label>Password
+          <input type="password" id="password" required placeholder="password" />
+        </label>
+        <div>
+          <label>Role
+            <select id="role">
+              <option value="student">Student</option>
+              <option value="faculty">Faculty</option>
+              <option value="admin">Admin</option>
+              <option value="parent">Parent</option>
+            </select>
+          </label>
+        </div>
+        <div style="margin-top:.5rem">
+          <button type="submit" class="btn">Login</button>
+          <button type="button" id="demoBtn" class="btn alt">Use Demo User</button>
+        </div>
+      </form>
+      <p class="muted">Demo users: admin/admin, faculty/faculty, student/student, parent/parent</p>
+    </div>
+
+    <footer class="muted">Built with HTML/CSS/JS + LocalStorage (no server)</footer>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // login logic handled in script.js
+    initApp();
+  </script>
+</body>
+</html>

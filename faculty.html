@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Faculty — Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="faculty-page">
+  <header class="topbar">
+    <h1>Faculty Dashboard</h1>
+    <div class="faculty-info">
+      <span id="facultyName"></span>
+      <button class="btn small" onclick="toggleFacultyChangePassword()">Change Password</button>
+      <button class="btn small alt" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- change password hidden panel -->
+  <section id="facultyChangePasswordSection" class="admin-section" style="display:none; margin: 1rem;">
+    <h3>Change Password</h3>
+    <input type="password" id="facultyOldPassword" placeholder="Old Password">
+    <input type="password" id="facultyNewPassword" placeholder="New Password">
+    <button onclick="changeFacultyPassword()">Save Password</button>
+  </section>
+
+  <main class="container">
+
+    <!-- Analytics Dashboard -->
+    <section class="admin-section">
+      <h2>📊 My Analytics</h2>
+      <div id="facultyAnalytics"></div>
+    </section>
+
+    <!-- Your Assigned Classes (from Admin) -->
+    <section class="admin-section">
+      <h2>📚 Your Assigned Classes</h2>
+      <div id="myTeachings" style="margin-top:12px;"></div>
+    </section>
+
+    <!-- Assign Additional Subject (Optional) -->
+    <section class="admin-section">
+      <h2>Assign Additional Subject (Optional)</h2>
+      <label>Branch</label>
+      <input type="text" id="teachBranch" placeholder="CSE / ECE / MECH">
+
+      <label>Semester</label>
+      <select id="teachSemester">
+        <option value="1">Sem 1</option><option value="2">Sem 2</option><option value="3">Sem 3</option><option value="4">Sem 4</option>
+        <option value="5">Sem 5</option><option value="6">Sem 6</option><option value="7">Sem 7</option><option value="8">Sem 8</option>
+      </select>
+
+      <label>Subject</label>
+      <input type="text" id="teachSubject" placeholder="e.g. Database Systems">
+
+      <label>Class Section</label>
+      <select id="teachClassSection">
+        <option value="">All Sections</option>
+        <option value="A">Section A</option>
+        <option value="B">Section B</option>
+        <option value="C">Section C</option>
+        <option value="D">Section D</option>
+        <option value="E">Section E</option>
+        <option value="F">Section F</option>
+        <option value="G">Section G</option>
+        <option value="H">Section H</option>
+      </select>
+
+      <button onclick="assignTeaching()">Assign Subject</button>
+    </section>
+
+    <!-- Marks entry (per student, per sem, per subject) -->
+    <section class="admin-section">
+      <h2>Marks Entry</h2>
+      <label>Select Student</label>
+      <select id="markStudent"></select>
+
+      <label>Semester</label>
+      <select id="markSemester">
+        <option value="1">Sem 1</option><option value="2">Sem 2</option><option value="3">Sem 3</option><option value="4">Sem 4</option>
+        <option value="5">Sem 5</option><option value="6">Sem 6</option><option value="7">Sem 7</option><option value="8">Sem 8</option>
+      </select>
+
+      <label>Subject</label>
+      <input type="text" id="markSubject" placeholder="Subject name">
+
+      <label>Marks (out of 100)</label>
+      <input type="number" id="markValue" min="0" max="100">
+
+      <button onclick="addMarks()">Save Marks</button>
+    </section>
+
+    <!-- Attendance -->
+    <section class="admin-section">
+      <h2>Mark Attendance (semester-wise)</h2>
+      <label>Select Student</label>
+      <select id="attendanceStudent"></select>
+
+      <label>Semester</label>
+      <select id="attendanceSemester">
+        <option value="1">Sem 1</option><option value="2">Sem 2</option><option value="3">Sem 3</option><option value="4">Sem 4</option>
+        <option value="5">Sem 5</option><option value="6">Sem 6</option><option value="7">Sem 7</option><option value="8">Sem 8</option>
+      </select>
+
+      <label>Date</label>
+      <input type="date" id="attendanceDate" value="">
+
+      <label>Present?</label>
+      <input type="checkbox" id="attendancePresent">
+
+      <button onclick="markAttendanceFaculty()">Save Attendance</button>
+    </section>
+
+    <!-- Assignments upload -->
+    <section class="admin-section">
+      <h2>Upload Assignment</h2>
+      <label>Title</label>
+      <input type="text" id="assignTitle" placeholder="Assignment Title">
+
+      <label>Description</label>
+      <input type="text" id="assignDesc" placeholder="Short description">
+
+      <label>Semester</label>
+      <select id="assignSemester">
+        <option value="1">Sem 1</option><option value="2">Sem 2</option><option value="3">Sem 3</option><option value="4">Sem 4</option>
+        <option value="5">Sem 5</option><option value="6">Sem 6</option><option value="7">Sem 7</option><option value="8">Sem 8</option>
+      </select>
+
+      <label>Subject</label>
+      <input type="text" id="assignSubject" placeholder="Subject of assignment">
+
+      <label>Class Section</label>
+      <select id="assignClassSection">
+        <option value="">All Sections</option>
+        <option value="A">Section A</option>
+        <option value="B">Section B</option>
+        <option value="C">Section C</option>
+        <option value="D">Section D</option>
+        <option value="E">Section E</option>
+        <option value="F">Section F</option>
+        <option value="G">Section G</option>
+        <option value="H">Section H</option>
+      </select>
+
+      <label>Due Date</label>
+      <input type="date" id="assignDue">
+
+      <button onclick="createAssignmentFaculty()">Create Assignment</button>
+
+      <div id="facultyAssignments" style="margin-top:12px;"></div>
+    </section>
+
+    <!-- Assignment Submissions Tracking -->
+    <section class="admin-section">
+      <h2>Assignment Submissions Tracking</h2>
+      <label>Select Assignment</label>
+      <select id="assignmentSelect"></select>
+      <button onclick="renderAssignmentSubmissions()">View Submissions</button>
+      <div id="assignmentSubmissions" style="margin-top:12px;"></div>
+    </section>
+
+    <!-- Student Attendance Overview -->
+    <section class="admin-section">
+      <h2>Student Attendance Overview</h2>
+      <label>Select Subject</label>
+      <select id="attendanceSubjectSelect"></select>
+      <button onclick="renderStudentAttendanceOverview()">View Attendance</button>
+      <div id="studentAttendanceOverview" style="margin-top:12px;"></div>
+    </section>
+
+    <!-- Notifications -->
+    <section class="admin-section">
+      <h2>🔔 Notifications</h2>
+      <div id="facultyNotifications"></div>
+      <button onclick="markAllNotificationsAsRead()" class="btn small">Mark All as Read</button>
+    </section>
+
+    <!-- Student list (select branch + sem to view students) -->
+    <section class="admin-section">
+      <h2>View Students (by branch & semester)</h2>
+      <label>Branch</label>
+      <input type="text" id="viewBranch" placeholder="e.g. CSE">
+
+      <label>Semester</label>
+      <select id="viewSemester">
+        <option value="1">Sem 1</option><option value="2">Sem 2</option><option value="3">Sem 3</option><option value="4">Sem 4</option>
+        <option value="5">Sem 5</option><option value="6">Sem 6</option><option value="7">Sem 7</option><option value="8">Sem 8</option>
+      </select>
+
+      <button onclick="renderFacultyStudentsList()">Show Students</button>
+      <div id="facultyStudentsList" style="margin-top:12px;"></div>
+      <div id="facultyStudentDetails" style="margin-top:12px;"></div>
+    </section>
+  </main>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage.js"></script>
+  
+  <script src="firebase-config.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // init & render
+    initApp();
+    ensureRoleRedirect('faculty');
+    renderFacultyDashboard();
+    // set attendanceDate default
+    document.getElementById('attendanceDate').value = new Date().toISOString().slice(0,10);
+  </script>
+</body>
+</html>
